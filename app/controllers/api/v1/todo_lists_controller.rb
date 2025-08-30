@@ -1,48 +1,48 @@
-module Api::V1
-  class TodoListsController < ApplicationController
-    # GET /api/todolists
-    def index
-      @todo_lists = TodoList.all
+module Api
+  module V1
+    class TodoListsController < BaseController
+      include ErrorHandler
+      before_action :set_todo_list, only: [:show, :update, :destroy]
 
-      respond_to :json
-    end
+      def index
+        @todo_lists = TodoList.all
+      end
 
-    def create
-      @todo_list = TodoList.new(todo_list_params)
+      def create
+        @todo_list = TodoList.new(todo_list_params)
 
-      if @todo_list.save
-        render :show, status: :created
-      else
-        render json: @todo_list.errors, status: :unprocessable_entity
+        if @todo_list.save
+          render :show, status: :created
+        else
+          validation_errors(@todo_list)
+        end
+      end
+
+      def show
+      end
+
+      def update
+        if @todo_list.update(todo_list_params)
+          render :show
+        else
+          validation_errors(@todo_list)
+        end
+      end
+
+      def destroy
+        @todo_list.destroy
+        head :no_content
+      end
+
+      private
+
+      def set_todo_list
+        @todo_list = TodoList.find(params[:id])
+      end
+
+      def todo_list_params
+        params.require(:todo_list).permit(:name)
       end
     end
-
-    def show
-      @todo_list = TodoList.find(params[:id])
-      respond_to :json
-    end
-
-    def destroy
-      @todo_list = TodoList.find(params[:id])
-      @todo_list.destroy
-      head :no_content
-    end
-
-    def update
-      @todo_list = TodoList.find(params[:id])
-      if @todo_list.update(todo_list_params)
-        render :show, status: :ok
-      else
-        render json: @todo_list.errors, status: :unprocessable_entity
-      end
-    end
-
-    private
-
-    def todo_list_params
-      params.require(:todo_list).permit(:name)
-    end
-
-
   end
 end

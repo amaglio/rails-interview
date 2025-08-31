@@ -3,6 +3,8 @@ info:
   title: Adrian Magliola API
   version: v1
 paths:
+
+  # TODOLISTS
   /api/v1/todolists:
     get:
       tags:
@@ -114,8 +116,158 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
+  # TODOITEMS
+  /api/v1/todolists/{todo_list_id}/todoitems:
+    get:
+      summary: Get all todo items for a todo list
+      tags:
+        - TodoItems
+      parameters:
+        - name: todo_list_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of todo items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TodoItem"
+
+    post:
+      summary: Create a new todo item
+      tags:
+        - TodoItems
+      parameters:
+        - name: todo_list_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TodoItemInput"
+      responses:
+        "201":
+          description: Todo item created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TodoItem"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/todolists/{todo_list_id}/todoitems/{id}:
+    get:
+      summary: Get a specific todo item
+      tags:
+        - TodoItems
+      parameters:
+        - name: todo_list_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Todo item found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TodoItem"
+        "404":
+          description: Todo item not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+    patch:
+      summary: Update a todo item
+      tags:
+        - TodoItems
+      parameters:
+        - name: todo_list_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TodoItemInput"
+      responses:
+        "200":
+          description: Todo item updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TodoItem"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Todo item not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+    delete:
+      summary: Delete a todo item
+      tags:
+        - TodoItems
+      parameters:
+        - name: todo_list_id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Todo item deleted successfully
+        "404":
+          description: Todo item not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
 components:
   schemas:
+
+    #TODOLISTS
     TodoList:
       type: object
       properties:
@@ -140,6 +292,46 @@ components:
       required:
         - todo_list
 
+    #TODOITEMS
+    TodoItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        description:
+          type: string
+        completed:
+          type: boolean
+        todo_list_id:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - description
+        - completed
+        - todo_list_id
+
+    TodoItemInput:
+      type: object
+      properties:
+        todo_item:
+          type: object
+          properties:
+            description:
+              type: string
+            completed:
+              type: boolean
+          required:
+            - description
+      required:
+        - todo_item
+
+    #OTHERS
     ErrorResponse:
       type: object
       properties:
@@ -147,3 +339,4 @@ components:
           type: array
           items:
             type: string
+

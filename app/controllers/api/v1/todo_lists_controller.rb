@@ -6,11 +6,13 @@ module Api
 
       before_action :set_todo_list, only: [:show, :update, :destroy]
 
+      # GET /api/v1/todo_lists
       def index
-        #todo: pagination
+        # todo: add pagination Kamikari
         @todo_lists = TodoList.all
       end
 
+      # POST /api/v1/todo_lists
       def create
         @todo_list = TodoList.new(todo_list_params)
 
@@ -21,9 +23,11 @@ module Api
         end
       end
 
+      # GET /api/v1/todo_lists/:id
       def show
       end
 
+      # PUT /api/v1/todo_lists/:id
       def update
         if @todo_list.update(todo_list_params)
           render :show
@@ -32,6 +36,7 @@ module Api
         end
       end
 
+      # DELETE /api/v1/todo_lists/:id
       def destroy
         @todo_list.destroy
         head :no_content

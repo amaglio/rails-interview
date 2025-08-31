@@ -1,0 +1,26 @@
+TodoList:
+  type: object
+  properties:
+    id:
+      type: integer
+    name:
+      type: string
+  required:
+    - id
+    - name
+
+TodoListInput:
+  type: object
+  properties:
+    name:
+      type: string
+  required:
+    - name
+
+ErrorResponse:
+  type: object
+  properties:
+    errors:
+      type: array
+      items:
+        type: string

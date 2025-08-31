@@ -4,6 +4,7 @@ module ErrorHandler
   included do
     rescue_from ActiveRecord::RecordNotFound, with: :record_not_found
     rescue_from ActiveRecord::RecordInvalid, with: :record_invalid
+    rescue_from ActionController::ParameterMissing, with: :parameter_missing
   end
 
   private
@@ -32,6 +33,14 @@ module ErrorHandler
       render json: { error: "Invalid request" }, status: :unprocessable_entity
     else
       render json: { errors: record.errors }, status: :unprocessable_entity
+    end
+  end
+
+  def parameter_missing(exception)
+    if Rails.env.production?
+      render json: { error: "Bad request" }, status: :bad_request
+    else
+      render json: { error: "Bad request", message: exception.message }, status: :bad_request
     end
   end
 end

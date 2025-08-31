@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module Api
   module V1
     class TodoListsController < BaseController
@@ -5,6 +7,7 @@ module Api
       before_action :set_todo_list, only: [:show, :update, :destroy]
 
       def index
+        #todo: pagination
         @todo_lists = TodoList.all
       end
 
@@ -14,7 +17,7 @@ module Api
         if @todo_list.save
           render :show, status: :created
         else
-          validation_errors(@todo_list)
+          render_validation_errors(@todo_list)
         end
       end
 
@@ -25,7 +28,7 @@ module Api
         if @todo_list.update(todo_list_params)
           render :show
         else
-          validation_errors(@todo_list)
+          render_validation_errors(@todo_list)
         end
       end
 

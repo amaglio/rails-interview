@@ -21,7 +21,7 @@ module ErrorHandler
     }, status: :unprocessable_entity
   end
 
-  def render_errors(record)
+  def render_validation_errors(record)
     render json: { 
       errors: record.errors 
     }, status: :unprocessable_entity

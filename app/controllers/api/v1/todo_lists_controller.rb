@@ -8,19 +8,13 @@ module Api
 
       # GET /api/v1/todo_lists
       def index
-        # todo: add pagination Kamikari
-        @todo_lists = TodoList.all
+        @todo_lists = TodoList.all # TODO: add pagination Kamikari
       end
 
       # POST /api/v1/todo_lists
       def create
-        @todo_list = TodoList.new(todo_list_params)
-
-        if @todo_list.save
-          render :show, status: :created
-        else
-          render_validation_errors(@todo_list)
-        end
+        @todo_list = TodoList.create!(todo_list_params)
+        render :create, status: :created
       end
 
       # GET /api/v1/todo_lists/:id
@@ -29,11 +23,8 @@ module Api
 
       # PUT /api/v1/todo_lists/:id
       def update
-        if @todo_list.update(todo_list_params)
-          render :show
-        else
-          render_validation_errors(@todo_list)
-        end
+        @todo_list.update!(todo_list_params)
+        render :update
       end
 
       # DELETE /api/v1/todo_lists/:id

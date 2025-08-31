@@ -1,0 +1,1 @@
+json.array! @todo_items, partial: "todo_item", as: :todo_item

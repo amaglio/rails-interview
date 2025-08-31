@@ -6,24 +6,22 @@ module Api
 
       # GET /api/v1/todo_lists/:todo_list_id/todo_items
       def index
-        render json: @todo_list.todo_items
+        @todo_items = @todo_list.todo_items
       end
 
       # GET /api/v1/todo_lists/:todo_list_id/todo_items/:id
       def show
-        render json: @todo_item
       end
 
       # POST /api/v1/todo_lists/:todo_list_id/todo_items
       def create
-        item = @todo_list.todo_items.create!(todo_item_params)
-        render json: item, status: :created
+        @todo_item = @todo_list.todo_items.create!(todo_item_params)
+        render :create, status: :created
       end
 
       # PUT /api/v1/todo_lists/:todo_list_id/todo_items/:id
       def update
         @todo_item.update!(todo_item_params)
-        render json: @todo_item
       end
 
       # DELETE /api/v1/todo_lists/:todo_list_id/todo_items/:id

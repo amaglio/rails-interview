@@ -12,4 +12,9 @@ class TodoListsController < ApplicationController
 
     respond_to :html
   end
+
+  # GET /todolists/:id
+  def show
+    @todo_list = TodoList.find(params[:id])
+  end
 end

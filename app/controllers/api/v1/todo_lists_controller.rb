@@ -3,7 +3,7 @@
 module Api
   module V1
     class TodoListsController < BaseController
-      include ErrorHandler
+
       before_action :set_todo_list, only: [:show, :update, :destroy]
 
       def index

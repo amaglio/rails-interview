@@ -9,21 +9,29 @@ module ErrorHandler
   private
 
   def record_not_found(exception)
-    render json: { 
-      error: "Record not found", 
-      message: exception.message 
-    }, status: :not_found
+    if Rails.env.production?
+      render json: { error: "Record not found" }, status: :not_found
+    else
+      render json: {
+        error: "Record not found",
+        message: exception.message
+      }, status: :not_found
+    end
   end
 
   def record_invalid(exception)
-    render json: { 
-      errors: exception.record.errors 
-    }, status: :unprocessable_entity
+    if Rails.env.production?
+      render json: { error: "Invalid record" }, status: :unprocessable_entity
+    else
+      render json: { errors: exception.record.errors }, status: :unprocessable_entity
+    end
   end
 
   def render_validation_errors(record)
-    render json: { 
-      errors: record.errors 
-    }, status: :unprocessable_entity
+    if Rails.env.production?
+      render json: { error: "Invalid request" }, status: :unprocessable_entity
+    else
+      render json: { errors: record.errors }, status: :unprocessable_entity
+    end
   end
 end

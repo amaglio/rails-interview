@@ -24,6 +24,17 @@ To run tests:
 
 Check integration tests at: (https://github.com/crunchloop/interview-tests)
 
+## API Documentation
+
+This project includes API documentation using [Swagger (OpenAPI 3.0)](https://swagger.io/specification/).
+
+- The OpenAPI specification is located at: `config/swagger/swagger.yml`
+- When running the app locally, you can browse the interactive Swagger UI at:
+
+http://localhost:3000/api-docs
+
+
+
 ## Contact
 
 - Santiago Doldán (sdoldan@crunchloop.io)
@@ -33,3 +44,5 @@ Check integration tests at: (https://github.com/crunchloop/interview-tests)
 ![crunchloop](https://s3.amazonaws.com/crunchloop.io/logo-blue.png)
 
 We strongly believe in giving back :rocket:. Let's work together [`Get in touch`](https://crunchloop.io/#contact).
+
+

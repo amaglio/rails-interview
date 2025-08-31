@@ -84,6 +84,10 @@ GEM
       xpath (~> 3.2)
     concurrent-ruby (1.2.2)
     crass (1.0.6)
+    database_cleaner-active_record (2.2.2)
+      activerecord (>= 5.a)
+      database_cleaner-core (~> 2.0)
+    database_cleaner-core (2.0.1)
     date (3.3.3)
     debug (1.7.2)
       irb (>= 1.5.0)
@@ -144,6 +148,7 @@ GEM
     parser (3.3.9.0)
       ast (~> 2.4.1)
       racc
+    pg (1.6.1-x86_64-darwin)
     pg (1.6.1-x86_64-linux)
     prism (1.4.0)
     public_suffix (5.0.1)
@@ -269,6 +274,7 @@ PLATFORMS
 DEPENDENCIES
   bootsnap
   capybara
+  database_cleaner-active_record
   debug
   factory_bot_rails
   faker (~> 2.19)

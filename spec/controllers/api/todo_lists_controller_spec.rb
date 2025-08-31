@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-describe Api::TodoListsController do
+describe Api::V1::TodoListsController, skip: "Deprecated: controller specs for API, use request specs"  do
   render_views
 
   describe 'GET index' do

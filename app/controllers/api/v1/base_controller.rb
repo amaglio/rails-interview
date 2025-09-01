@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 module Api
   module V1
     class BaseController < ActionController::API
@@ -8,7 +9,7 @@ module Api
       private
 
       def raise_not_found
-        raise ActionController::RoutingError.new('Not supported format')
+        raise ActionController::RoutingError, 'Not supported format'
       end
     end
   end

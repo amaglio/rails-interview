@@ -1,7 +1,7 @@
-class TodoListChannel < ApplicationCable::Channel
-  def subscribed
-  end
+# frozen_string_literal: true
 
-  def unsubscribed
-  end
+class TodoListChannel < ApplicationCable::Channel
+  def subscribed; end
+
+  def unsubscribed; end
 end

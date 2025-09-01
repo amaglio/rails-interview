@@ -1,8 +1,15 @@
+# frozen_string_literal: true
+
 class TodoListsController < ApplicationController
   # GET /todolists
   def index
     @todo_lists = TodoList.all
     respond_to :html
+  end
+
+  # GET /todolists/:id
+  def show
+    @todo_list = TodoList.find(params[:id])
   end
 
   # GET /todolists/new
@@ -11,25 +18,20 @@ class TodoListsController < ApplicationController
     respond_to :html
   end
 
+  # GET /todolists/:id/edit
+  def edit
+    @todo_list = TodoList.find(params[:id])
+  end
+
   # POST /todolists
   def create
     @todo_list = TodoList.new(todo_list_params)
 
     if @todo_list.save
-      redirect_to todo_list_path(@todo_list), notice: "Todo List was successfully created."
+      redirect_to todo_list_path(@todo_list), notice: 'Todo List was successfully created.'
     else
       render :new, status: :unprocessable_entity
     end
-  end
-
-  # GET /todolists/:id
-  def show
-    @todo_list = TodoList.find(params[:id])
-  end
-
-  # GET /todolists/:id/edit
-  def edit
-    @todo_list = TodoList.find(params[:id])
   end
 
   # PATCH/PUT /todolists/:id
@@ -37,7 +39,7 @@ class TodoListsController < ApplicationController
     @todo_list = TodoList.find(params[:id])
 
     if @todo_list.update(todo_list_params)
-      redirect_to todo_list_path(@todo_list), notice: "Todo List was successfully updated."
+      redirect_to todo_list_path(@todo_list), notice: 'Todo List was successfully updated.'
     else
       render :edit, status: :unprocessable_entity
     end
@@ -47,7 +49,7 @@ class TodoListsController < ApplicationController
   def destroy
     @todo_list = TodoList.find(params[:id])
     @todo_list.destroy
-    redirect_to todo_lists_path, notice: "Todo List was successfully deleted."
+    redirect_to todo_lists_path, notice: 'Todo List was successfully deleted.'
   end
 
   private

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 module ErrorHandler
   extend ActiveSupport::Concern
 
@@ -11,10 +13,10 @@ module ErrorHandler
 
   def record_not_found(exception)
     if Rails.env.production?
-      render json: { error: "Record not found" }, status: :not_found
+      render json: { error: 'Record not found' }, status: :not_found
     else
       render json: {
-        error: "Record not found",
+        error: 'Record not found',
         message: exception.message
       }, status: :not_found
     end
@@ -22,7 +24,7 @@ module ErrorHandler
 
   def record_invalid(exception)
     if Rails.env.production?
-      render json: { error: "Invalid record" }, status: :unprocessable_entity
+      render json: { error: 'Invalid record' }, status: :unprocessable_entity
     else
       render json: { errors: exception.record.errors }, status: :unprocessable_entity
     end
@@ -30,7 +32,7 @@ module ErrorHandler
 
   def render_validation_errors(record)
     if Rails.env.production?
-      render json: { error: "Invalid request" }, status: :unprocessable_entity
+      render json: { error: 'Invalid request' }, status: :unprocessable_entity
     else
       render json: { errors: record.errors }, status: :unprocessable_entity
     end
@@ -38,9 +40,9 @@ module ErrorHandler
 
   def parameter_missing(exception)
     if Rails.env.production?
-      render json: { error: "Bad request" }, status: :bad_request
+      render json: { error: 'Bad request' }, status: :bad_request
     else
-      render json: { error: "Bad request", message: exception.message }, status: :bad_request
+      render json: { error: 'Bad request', message: exception.message }, status: :bad_request
     end
   end
 end

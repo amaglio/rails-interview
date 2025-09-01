@@ -1,7 +1,8 @@
 # frozen_string_literal: true
+
 class TodoItemsController < ApplicationController
   before_action :set_todo_list
-  before_action :set_todo_item, only: [:show, :edit, :update, :destroy]
+  before_action :set_todo_item, only: %i[show edit update destroy]
 
   # GET /todolists/:todo_list_id/todo_items
   def index
@@ -11,8 +12,7 @@ class TodoItemsController < ApplicationController
   end
 
   # GET /todolists/:todo_list_id/todo_items/:id
-  def show
-  end
+  def show; end
 
   # GET /todolists/:todo_list_id/todo_items/new
   def new
@@ -20,15 +20,14 @@ class TodoItemsController < ApplicationController
   end
 
   # GET /todolists/:todo_list_id/todo_items/:id/edit
-  def edit
-  end
+  def edit; end
 
   # POST /todolists/:todo_list_id/todo_items
   def create
     @todo_item = @todo_list.todo_items.new(todo_item_params)
 
     if @todo_item.save
-      redirect_to todo_list_path(@todo_list), notice: "Todo item was successfully created."
+      redirect_to todo_list_path(@todo_list), notice: 'Todo item was successfully created.'
     else
       render :new, status: :unprocessable_entity
     end
@@ -39,7 +38,7 @@ class TodoItemsController < ApplicationController
     @todo_item = @todo_list.todo_items.find(params[:id])
 
     if @todo_item.update(todo_item_params)
-      redirect_to todo_list_path(@todo_list), notice: "Todo item was successfully updated."
+      redirect_to todo_list_path(@todo_list), notice: 'Todo item was successfully updated.'
     else
       render :edit, status: :unprocessable_entity
     end
@@ -48,7 +47,7 @@ class TodoItemsController < ApplicationController
   # DELETE /todolists/:todo_list_id/todo_items/:id
   def destroy
     @todo_item.destroy
-    redirect_to todo_list_path(@todo_list), notice: "Todo item was successfully deleted."
+    redirect_to todo_list_path(@todo_list), notice: 'Todo item was successfully deleted.'
   end
 
   private

@@ -1,8 +1,10 @@
+# frozen_string_literal: true
+
 module Api
   module V1
     class TodoItemsController < BaseController
       before_action :set_todo_list
-      before_action :set_todo_item, only: [:show, :update, :destroy]
+      before_action :set_todo_item, only: %i[show update destroy]
 
       # GET /api/v1/todo_lists/:todo_list_id/todo_items
       def index
@@ -10,8 +12,7 @@ module Api
       end
 
       # GET /api/v1/todo_lists/:todo_list_id/todo_items/:id
-      def show
-      end
+      def show; end
 
       # POST /api/v1/todo_lists/:todo_list_id/todo_items
       def create

@@ -1,0 +1,75 @@
+require:
+  - rubocop-rspec
+  - rubocop-faker
+
+AllCops:
+  TargetRubyVersion: 3.0
+  NewCops: enable
+  DisplayCopNames: true
+  DisplayStyleGuide: false
+  ExtraDetails: false
+  DisabledByDefault: false
+  UseCache: true
+  CacheRootDirectory: /tmp
+  AllowSymlinksInCacheRootDirectory: true
+  Include:
+    - "**/*.rb"
+    - "**/*.rake"
+    - "**/*.gemspec"
+    - "**/*.ru"
+    - "**/Gemfile"
+    - "**/Rakefile"
+  Exclude:
+    - "db/schema.rb"
+    - "db/migrate/*"
+    - "vendor/bundle/**/*"
+    - "lib/tasks/frontend_migration/*"
+
+Layout/IndentationWidth:
+  Width: 2
+
+Layout/AccessModifierIndentation:
+  EnforcedStyle: indent
+
+Layout/EmptyLineBetweenDefs:
+  AllowAdjacentOneLineDefs: false
+
+Layout/FirstArgumentIndentation:
+  EnforcedStyle: special_for_inner_method_call_in_parentheses
+
+Layout/DotPosition:
+  EnforcedStyle: leading
+
+Style/StringLiterals:
+  EnforcedStyle: single_quotes
+
+Style/HashSyntax:
+  EnforcedStyle: ruby19
+
+Style/CollectionMethods:
+  PreferredMethods:
+    collect: map
+    collect!: map!
+    inject: reduce
+    detect: find
+    find_all: select
+
+Style/AndOr:
+  EnforcedStyle: always
+
+Style/FormatString:
+  EnforcedStyle: format
+
+Metrics/BlockNesting:
+  Max: 3
+
+Metrics/ParameterLists:
+  Max: 12
+  CountKeywordArgs: true
+
+Lint/AssignmentInCondition:
+  AllowSafeAssignment: true
+
+# RSpec-specific
+RSpec:
+  Enabled: true

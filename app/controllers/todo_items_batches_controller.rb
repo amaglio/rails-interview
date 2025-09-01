@@ -4,7 +4,7 @@ class TodoItemsBatchesController < ApplicationController
   before_action :set_todo_list
 
   def create
-    MarkAllDoneJob.perform_later(@todo_list.id)
+    ::TodoItems::BatchProcessor.new(@todo_list).mark_all_completed_async
 
     respond_to do |format|
       format.turbo_stream { head :ok }

@@ -12,17 +12,30 @@ RUN apt-get update -qq && \
     curl && \
     rm -rf /var/lib/apt/lists/*
 
+# Create user to avoid permission issues
+RUN groupadd -r rails && useradd -r -g rails -m rails
+
 # Set working directory
 WORKDIR /app
 
+# Change ownership of app directory
+RUN chown -R rails:rails /app
+
+# Switch to rails user
+USER rails
+
 # Copy Gemfile and Gemfile.lock
-COPY Gemfile Gemfile.lock ./
+COPY --chown=rails:rails Gemfile Gemfile.lock ./
 
 # Install gems
 RUN bundle install
 
 # Copy the rest of the application
-COPY . .
+COPY --chown=rails:rails . .
+
+# Create necessary directories with correct permissions
+RUN mkdir -p tmp/pids tmp/cache log && \
+    chmod -R 755 tmp log
 
 # Precompile assets (if needed)
 RUN bundle exec rails assets:precompile RAILS_ENV=production || true

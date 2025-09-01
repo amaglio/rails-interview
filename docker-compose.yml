@@ -33,6 +33,7 @@ services:
       REDIS_URL: redis://redis:6379/0
     volumes:
       - .:/app
+    user: "${UID}:${GID}"          # <--- corre como tu usuario local
     command: bundle exec puma -C config/puma.rb
 
   sidekiq:
@@ -47,6 +48,7 @@ services:
       REDIS_URL: redis://redis:6379/0
     volumes:
       - .:/app
+    user: "${UID}:${GID}"          # <--- corre como tu usuario local
     command: bundle exec sidekiq
 
 volumes:

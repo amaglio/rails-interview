@@ -9,3 +9,6 @@ storage/*
 node_modules
 .env
 coverage/
+tmp/pids/*
+tmp/cache/*
+log/*

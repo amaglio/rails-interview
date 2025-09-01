@@ -26,5 +26,20 @@ RSpec.describe MarkAllDoneJob, type: :job do
         expect(item.reload.completed).to be true
       end
     end
+
+    it "marks all todo_items as completed and broadcasts to Turbo Streams" do
+      expect(Turbo::StreamsChannel).to receive(:broadcast_replace_to).with(
+        "todo_list_#{todo_list.id}",
+        target: "todo_items",
+        partial: "todo_items/list",
+        locals: { todo_items: todo_list.todo_items }
+      )
+
+      MarkAllDoneJob.perform_now(todo_list.id)
+
+      todo_items.each do |item|
+        expect(item.reload.completed).to be true
+      end
+    end
   end
 end

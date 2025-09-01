@@ -1,5 +1,7 @@
 #frozen_string_literal: true
 
+# frozen_string_literal: true
+
 class TodoItemsBatchesController < ApplicationController
   before_action :set_todo_list
 
@@ -7,9 +9,8 @@ class TodoItemsBatchesController < ApplicationController
     MarkAllDoneJob.perform_later(@todo_list.id)
 
     respond_to do |format|
-      format.turbo_stream { head :accepted }
+      format.turbo_stream { head :ok }
       format.json         { head :accepted }
-      format.html         { head :accepted } # no redirige más
     end
   end
 

@@ -1,0 +1,10 @@
+<div id="todo_items">
+  <ul>
+    <% todo_items.each do |item| %>
+      <li id="<%= dom_id(item) %>">
+        <%= check_box_tag "done", true, item.completed, disabled: true %>
+        <%= item.description %>
+      </li>
+    <% end %>
+  </ul>
+</div>

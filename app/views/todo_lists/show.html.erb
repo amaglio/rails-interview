@@ -1,13 +1,8 @@
 <h1><%= @todo_list.name %></h1>
 
-<ul id="todo-items">
-  <% @todo_list.todo_items.each do |item| %>
-    <li id="<%= dom_id(item) %>">
-      <%= check_box_tag "done", true, item.completed, disabled: true %>
-      <%= item.description %>
-    </li>
-  <% end %>
-</ul>
+<%= turbo_stream_from "todo_list_#{@todo_list.id}" %>
+
+<%= render "todo_items/list", todo_items: @todo_list.todo_items %>
 
 <%= button_to "Marcar todas como completadas",
               todo_list_todo_items_batches_path(@todo_list),

@@ -1,5 +1,3 @@
-# rails-interview / TodoApi (Fork - Development Guide)
-
 This is a fork of the Todo List API built in Ruby on Rails 7. This version includes additional development instructions for running Redis, Sidekiq, and Puma via `bin/dev`, as well as an optional Docker setup.
 
 ---
@@ -57,6 +55,18 @@ Run all tests:
 
 ```bash
 bin/rspec
+```
+
+Integration tests: [https://github.com/crunchloop/interview-tests](https://github.com/crunchloop/interview-tests)
+
+---
+
+## Running Rubocop
+
+Run linter:
+
+```bash
+bin/rubocop
 ```
 
 Integration tests: [https://github.com/crunchloop/interview-tests](https://github.com/crunchloop/interview-tests)

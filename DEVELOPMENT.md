@@ -1,6 +1,6 @@
 # rails-interview / TodoApi (Fork - Development Guide)
 
-This is a fork of the Todo List API built in Ruby on Rails 7. This version includes additional development instructions for running Redis, Sidekiq, and Puma via `bin/dev`.
+This is a fork of the Todo List API built in Ruby on Rails 7. This version includes additional development instructions for running Redis, Sidekiq, and Puma via `bin/dev`, as well as an optional Docker setup.
 
 ---
 
@@ -82,6 +82,74 @@ Integration tests: [https://github.com/crunchloop/interview-tests](https://githu
 
 ---
 
+## Docker Setup (Alternative)
+
+For a containerized development environment with all services:
+
+### Prerequisites
+
+* Docker
+* Docker Compose
+
+### Build and Run
+
+Start all services (Rails, PostgreSQL, Redis, Sidekiq) with Docker:
+
+```bash
+# Build and start all containers
+docker-compose up --build --no-cache      
+
+# Or run in background
+docker-compose up --build -d
+```
+
+### Initial Database Setup
+
+```bash
+
+# Crear y migrar development
+docker-compose exec web rails db:create db:migrate db:seed
+
+# Crear y migrar test
+docker-compose exec web RAILS_ENV=test rails db:create db:migrate
+```
+
+### Useful Docker Commands
+
+```bash
+# View logs
+docker-compose logs -f
+
+# View specific service logs
+docker-compose logs -f web
+docker-compose logs -f sidekiq
+
+# Stop all services
+docker-compose down
+
+# Rebuild after code changes
+docker-compose up --build
+
+# Run Rails console
+docker-compose exec web rails console
+
+# Run tests
+docker-compose exec web bin/rspec
+```
+
+### Docker Services
+
+| Service | Port | Description              |
+| ------- | ---- | ------------------------ |
+| web     | 3000 | Rails application (Puma) |
+| db      | 5432 | PostgreSQL database      |
+| redis   | 6379 | Redis server             |
+| sidekiq | -    | Background job processor |
+
+Docker setup provides an isolated environment and eliminates local dependency management.
+
+---
+
 ## Contact
 
-* Ing. Adrian Matias Magliola, adrian.magliola@gmail.com
+* Adrian Magliola / adrian.magliola@gmail.com

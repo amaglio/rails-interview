@@ -1,0 +1,11 @@
+.git
+.gitignore
+README.md
+Dockerfile
+.dockerignore
+log/*
+tmp/*
+storage/*
+node_modules
+.env
+coverage/

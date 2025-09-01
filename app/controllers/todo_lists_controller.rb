@@ -2,19 +2,57 @@ class TodoListsController < ApplicationController
   # GET /todolists
   def index
     @todo_lists = TodoList.all
-
     respond_to :html
   end
 
   # GET /todolists/new
   def new
     @todo_list = TodoList.new
-
     respond_to :html
+  end
+
+  # POST /todolists
+  def create
+    @todo_list = TodoList.new(todo_list_params)
+
+    if @todo_list.save
+      redirect_to todo_list_path(@todo_list), notice: "Todo List was successfully created."
+    else
+      render :new, status: :unprocessable_entity
+    end
   end
 
   # GET /todolists/:id
   def show
     @todo_list = TodoList.find(params[:id])
+  end
+
+  # GET /todolists/:id/edit
+  def edit
+    @todo_list = TodoList.find(params[:id])
+  end
+
+  # PATCH/PUT /todolists/:id
+  def update
+    @todo_list = TodoList.find(params[:id])
+
+    if @todo_list.update(todo_list_params)
+      redirect_to todo_list_path(@todo_list), notice: "Todo List was successfully updated."
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  # DELETE /todolists/:id
+  def destroy
+    @todo_list = TodoList.find(params[:id])
+    @todo_list.destroy
+    redirect_to todo_lists_path, notice: "Todo List was successfully deleted."
+  end
+
+  private
+
+  def todo_list_params
+    params.require(:todo_list).permit(:name)
   end
 end

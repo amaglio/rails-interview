@@ -1,6 +1,7 @@
 require 'sidekiq/web'
 
 Rails.application.routes.draw do
+  root 'todo_lists#index'
   mount Rswag::Api::Engine => '/api-docs'
   mount Rswag::Ui::Engine => '/api-docs'
   mount Sidekiq::Web => '/sidekiq'
@@ -16,7 +17,8 @@ Rails.application.routes.draw do
   end
 
   #WEB
-  resources :todo_lists, only: %i[index new show], path: :todolists do
+  resources :todo_lists, only: %i[index new show create update destroy], path: :todolists do
+    resources :todo_items, only: %i[new index edit create show destroy update], path: :todoitems
     resources :todo_items_batches, only:  %i[create]
   end
 

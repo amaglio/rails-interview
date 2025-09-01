@@ -1,12 +1,65 @@
-<h1><%= @todo_list.name %></h1>
+<div class="container mt-5">
 
-<%= turbo_stream_from "todo_list_#{@todo_list.id}" %>
+  <!-- Todo List Title -->
+  <div class="mb-4 d-flex align-items-center justify-content-between">
+    <h1 class="h2"><%= @todo_list.name %></h1>
 
-<%= render "todo_items/list", todo_items: @todo_list.todo_items %>
+    <%= form_with(model: @todo_list, local: true, class: "d-flex gap-2") do |form| %>
+      <div class="me-2" style="flex: 1;">
+        <%= form.text_field :name, class: "form-control form-control-sm #{'is-invalid' if @todo_list.errors[:name].any?}", placeholder: "Edit name" %>
+        <% if @todo_list.errors[:name].any? %>
+          <div class="invalid-feedback d-block">
+            <%= @todo_list.errors[:name].join(", ") %>
+          </div>
+        <% end %>
+      </div>
 
-<%= button_to "Marcar todas como completadas",
-              todo_list_todo_items_batches_path(@todo_list),
-              method: :post,
-              data: { turbo: true } %>
+      <%= form.submit "Update", class: "btn btn-primary btn-sm" %>
+    <% end %>
+  </div>
 
-<%= link_to "Back to Lists", todo_lists_path %>
+  <%= turbo_stream_from "todo_list_#{@todo_list.id}" %>
+
+  <!-- Todo Items List -->
+  <div class="mb-4">
+    <div class="card shadow-sm">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Todo Items</span>
+        <%= link_to "Add Todo Item", new_todo_list_todo_item_path(@todo_list),
+                    class: "btn btn-sm btn-success" %>
+      </div>
+      <div class="card-body">
+        <%= render "todo_items/list", todo_items: @todo_list.todo_items %>
+      </div>
+    </div>
+  </div>
+
+
+  <% if @todo_list.todo_items.any? %>
+    <div class="mb-4 d-flex gap-2">
+      <%= button_to "Mark All as Completed",
+                    todo_list_todo_items_batches_path(@todo_list),
+                    method: :post,
+                    class: "btn btn-success",
+                    data: { turbo: true } %>
+
+      <%= link_to "Back to Lists", todo_lists_path, class: "btn btn-secondary" %>
+
+      <%= link_to "Delete Todo List",
+                  todo_list_path(@todo_list),
+                  data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                  class: "btn btn-danger" %>
+    </div>
+  <% else %>
+    <div class="mb-4 d-flex gap-2">
+      <%= link_to "Back to Lists", todo_lists_path, class: "btn btn-secondary" %>
+
+      <%= link_to "Delete Todo List",
+                  todo_list_path(@todo_list),
+                  data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                  class: "btn btn-danger" %>
+    </div>
+  <% end %>
+
+
+</div>

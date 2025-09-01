@@ -1,0 +1,5 @@
+<h2>New Todo Item</h2>
+
+<%= render "form", todo_item: @todo_item, todo_list: @todo_list %>
+
+<%= link_to "Back", todo_list_path(@todo_list), class: "btn btn-secondary mt-3" %>

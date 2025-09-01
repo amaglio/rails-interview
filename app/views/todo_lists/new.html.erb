@@ -1,0 +1,23 @@
+<div class="container mt-5">
+  <h1 class="mb-4">Create New Todo List</h1>
+
+  <% if @todo_list.errors.any? %>
+    <div class="alert alert-danger">
+      <ul>
+        <% @todo_list.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with(model: @todo_list, local: true) do |form| %>
+    <div class="mb-3">
+      <%= form.label :name, class: "form-label" %>
+      <%= form.text_field :name, class: "form-control", placeholder: "Enter list name" %>
+    </div>
+
+    <%= form.submit "Create Todo List", class: "btn btn-primary" %>
+    <%= link_to "Cancel", todo_lists_path, class: "btn btn-secondary ms-2" %>
+  <% end %>
+</div>

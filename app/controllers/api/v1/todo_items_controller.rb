@@ -3,8 +3,10 @@
 module Api
   module V1
     class TodoItemsController < BaseController
-      before_action :set_todo_list
-      before_action :set_todo_item, only: %i[show update destroy]
+      include LoadTodoList
+      include LoadTodoItem
+      has_todo_list only: %i[index show create update destroy]
+      has_todo_item only: %i[show update destroy]
 
       # GET /api/v1/todo_lists/:todo_list_id/todo_items
       def index
@@ -32,14 +34,6 @@ module Api
       end
 
       private
-
-      def set_todo_list
-        @todo_list = TodoList.find(params[:todo_list_id])
-      end
-
-      def set_todo_item
-        @todo_item = @todo_list.todo_items.find(params[:id])
-      end
 
       def todo_item_params
         params.require(:todo_item).permit(:description, :completed)

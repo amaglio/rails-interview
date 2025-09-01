@@ -3,7 +3,8 @@
 module Api
   module V1
     class TodoListsController < BaseController
-      before_action :set_todo_list, only: %i[show update destroy]
+      include LoadTodoList
+      has_todo_list only: %i[show update destroy]
 
       # GET /api/v1/todo_lists
       def index
@@ -32,10 +33,6 @@ module Api
       end
 
       private
-
-      def set_todo_list
-        @todo_list = TodoList.find(params[:id])
-      end
 
       def todo_list_params
         params.require(:todo_list).permit(:name)

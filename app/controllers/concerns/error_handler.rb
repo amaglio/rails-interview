@@ -7,9 +7,14 @@ module ErrorHandler
     rescue_from ActiveRecord::RecordNotFound, with: :record_not_found
     rescue_from ActiveRecord::RecordInvalid, with: :record_invalid
     rescue_from ActionController::ParameterMissing, with: :parameter_missing
+    rescue_from ActionController::UnknownFormat, with: :raise_not_found
   end
 
   private
+
+  def raise_not_found
+    raise ActionController::RoutingError, 'Not supported format'
+  end
 
   def record_not_found(exception)
     if Rails.env.production?

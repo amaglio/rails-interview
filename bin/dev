@@ -1,0 +1,65 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+#
+# Custom binstub for dev: start Redis, Sidekiq and Puma
+#
+
+ENV["BUNDLE_GEMFILE"] ||= File.expand_path("../Gemfile", __dir__)
+ENV["RAILS_ENV"] ||= "development"
+
+require "rubygems"
+require "bundler/setup"
+require "fileutils"
+
+FileUtils.mkdir_p("log")
+
+def running?(pattern)
+  system("pgrep -f #{pattern} > /dev/null")
+end
+
+# --- Redis --------------------------------------------------------------------
+redis_started_here = false
+
+unless running?("redis-server")
+  puts "➡️  Starting Redis..."
+  if system("command -v redis-server >/dev/null")
+    # Inicia Redis en background (modo daemon)
+    system("redis-server --daemonize yes") or abort("❌ No se pudo iniciar Redis con redis-server.")
+    redis_started_here = true
+  elsif system("command -v brew >/dev/null")
+    # Opción Homebrew (macOS)
+    system("brew services start redis") or abort("❌ No se pudo iniciar Redis con Homebrew.")
+    # Con brew services no lo marcamos como 'started_here' para no apagar servicios del sistema al salir.
+  else
+    abort("❌ No encontré 'redis-server'. Instalá Redis o inícialo manualmente.")
+  end
+else
+  puts "ℹ️  Redis ya está corriendo."
+end
+
+# --- Sidekiq ------------------------------------------------------------------
+puts "➡️  Starting Sidekiq..."
+sidekiq_cmd = ["bundle", "exec", "sidekiq"]
+# Si usás config/sidekiq.yml, descomentá: sidekiq_cmd += ["-C", "config/sidekiq.yml"]
+sidekiq_pid = spawn({"RAILS_ENV" => ENV["RAILS_ENV"]}, *sidekiq_cmd, out: "log/sidekiq.log", err: "log/sidekiq.log")
+
+# Limpieza ordenada al salir
+at_exit do
+  begin
+    Process.kill("TERM", sidekiq_pid) if sidekiq_pid
+  rescue Errno::ESRCH
+  end
+
+  if redis_started_here
+    # Intentar apagar Redis sólo si lo levantamos nosotros
+    system("command -v redis-cli >/dev/null") && system("redis-cli shutdown")
+  end
+end
+
+trap("INT")  { exit }
+trap("TERM") { exit }
+
+# --- Puma (foreground) --------------------------------------------------------
+puts "➡️  Starting Puma..."
+exec("bundle exec puma -C config/puma.rb")

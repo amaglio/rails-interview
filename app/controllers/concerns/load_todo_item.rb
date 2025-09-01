@@ -4,7 +4,7 @@ module LoadTodoItem
   extend ActiveSupport::Concern
 
   class_methods do
-    def has_todo_item(**options)
+    def has_todo_item(**options) # rubocop:disable Naming/PredicateName
       before_action :set_todo_item, **options
     end
   end

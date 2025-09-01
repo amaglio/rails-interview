@@ -7,7 +7,7 @@ class HealthController < ActionController::API
     if request.format.json?
       render json: services
     else
-      render html: render_html_view(services).html_safe
+      render html: render_html_view(services).html_safe # rubocop:disable Rails/OutputSafety
     end
   end
 

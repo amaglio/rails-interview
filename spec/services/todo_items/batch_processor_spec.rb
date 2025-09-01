@@ -9,8 +9,14 @@ RSpec.describe TodoItems::BatchProcessor do
 
   describe '#mark_all_completed_async' do
     it 'enqueues MarkAllDoneJob' do
-      expect(MarkAllDoneJob).to receive(:perform_later).with(todo_list.id)
+      # Permitimos que MarkAllDoneJob reciba perform_later
+      allow(MarkAllDoneJob).to receive(:perform_later)
+
+      # Ejecutamos el método que encola el job
       processor.mark_all_completed_async
+
+      # Verificamos que el job fue encolado
+      expect(MarkAllDoneJob).to have_received(:perform_later).with(todo_list.id)
     end
   end
 
@@ -18,12 +24,12 @@ RSpec.describe TodoItems::BatchProcessor do
     it 'marks all todo items as completed' do
       expect { processor.mark_all_completed_sync }
         .to change { todo_list.todo_items.where(completed: true).count }
-              .from(0).to(3)
+        .from(0).to(3)
     end
 
     it 'does not create new todo items' do
       expect { processor.mark_all_completed_sync }
-        .not_to change { todo_list.todo_items.count }
+        .not_to(change { todo_list.todo_items.count })
     end
   end
 end

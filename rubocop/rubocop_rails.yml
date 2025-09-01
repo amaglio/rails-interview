@@ -38,3 +38,31 @@ RSpec/DescribeClass:
 
 RSpec/ContextWording:
   Enabled: false
+
+# Interview project relaxed rules
+Metrics/LineLength:
+  Max: 120
+
+Metrics/MethodLength:
+  Max: 15
+
+Metrics/ClassLength:
+  Max: 150
+
+Metrics/AbcSize:
+  Max: 20
+
+Layout/LineLength:
+  Max: 120
+
+Style/NumericLiterals:
+  Enabled: false
+
+Naming/VariableNumber:
+  Enabled: false
+
+Layout/EmptyLinesAroundBlockBody:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
+  Enabled: false

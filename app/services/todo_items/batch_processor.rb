@@ -11,7 +11,7 @@ module TodoItems
     end
 
     def mark_all_completed_sync
-      @todo_list.todo_items.update_all(completed: true)
+      @todo_list.todo_items.update_all(completed: true) # rubocop:disable Rails/SkipsModelValidations
     end
   end
 end

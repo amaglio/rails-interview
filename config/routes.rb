@@ -25,4 +25,6 @@ Rails.application.routes.draw do
   end
 
   mount ActionCable.server => '/cable'
+
+  get 'health' => 'health#show'
 end
